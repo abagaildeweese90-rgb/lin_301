@@ -1,0 +1,17 @@
+---
+title: "project3_deweese_abagail"
+format:
+  html:
+    code-fold: true
+jupyter: python3
+---
+```{python}
+import re
+import pandas as pd
+```
+```{python}
+hamlet_df = pd.read_csv("project2_deweese_abagail.csv", encoding="utf-8-sig")
+print(len(hamlet_df))
+print(hamlet_df.head())
+print(hamlet_df.tail())
+```

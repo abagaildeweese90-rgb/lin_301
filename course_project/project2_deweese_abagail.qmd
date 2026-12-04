@@ -18,7 +18,7 @@ while not hamlet_lines[0].startswith("*** START"):
     hamlet_lines = hamlet_lines[1:]
 hamlet_lines = hamlet_lines[1:]
 
-while not hamlet_lines[-1].startswith("*** END"):
+while not hamlet_lines[-1].startswith("THE END."):
     hamlet_lines = hamlet_lines[:-1]
 clean_text = "".join(hamlet_lines)
 hamlet_text = re.sub(r'",', '', clean_text)
