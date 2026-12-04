@@ -104,14 +104,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="1ebc91b6" class="cell" data-execution_count="1">
+<div id="9af9ab71" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="71edf798" class="cell" data-execution_count="2">
+<div id="46b777fc" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"hamlet.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
@@ -127,59 +127,77 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>hamlet_text <span class="op">=</span> re.sub(<span class="vs">r'",'</span>, <span class="st">''</span>, clean_text)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="29252c1f" class="cell" data-execution_count="3">
+<div id="603d5a42" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>scenes <span class="op">=</span> re.split(<span class="vs">r"</span><span class="ch">\n</span><span class="vs">SCENE </span><span class="pp">[IVXL]</span><span class="op">+</span><span class="vs">"</span>, hamlet_text)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>scenes <span class="op">=</span> scenes[<span class="dv">1</span>:]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="c805d5c8" class="cell" data-execution_count="4">
+<div id="111816b5" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>scene_num <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> scene <span class="kw">in</span> scenes:</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    scene_num <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> re.split(<span class="vs">r"_"</span>, scene.lower().strip()) </span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> [l <span class="cf">for</span> l <span class="kw">in</span> lines <span class="cf">if</span> l <span class="op">!=</span> <span class="st">""</span>]</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> l <span class="kw">in</span> lines:</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"lines"</span>: l, <span class="st">"scene"</span>: scene_num})</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> pd.DataFrame(rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clean_speech(text):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\[</span><span class="pp">[^</span><span class="ch">\]</span><span class="pp">]</span><span class="op">*</span><span class="ch">\]</span><span class="vs">"</span>, <span class="st">" "</span>, text, flags<span class="op">=</span>re.S)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\(</span><span class="dv">\s</span><span class="op">*</span><span class="vs">_</span><span class="pp">[^)]</span><span class="op">*</span><span class="ch">\)</span><span class="vs">"</span>, <span class="st">" "</span>, text, flags<span class="op">=</span>re.S)           </span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\(</span><span class="dv">\s</span><span class="op">*</span><span class="pp">[LRCUE.H0-9 ]</span><span class="op">{1,12}</span><span class="dv">\s</span><span class="op">*</span><span class="ch">\)</span><span class="vs">"</span>, <span class="st">" "</span>, text)      </span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> text.replace(<span class="st">"_"</span>, <span class="st">""</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> text.replace(<span class="st">"}"</span>, <span class="st">" "</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> re.sub(<span class="vs">r"</span><span class="dv">\s</span><span class="op">+</span><span class="vs">"</span>, <span class="st">" "</span>, text).strip()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="55770204" class="cell" data-execution_count="5">
+<div id="dd4d2117" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Save it for next time</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project2_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>speaker_split <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="fu">(?m)</span><span class="dv">^</span><span class="ex">(</span><span class="fu">?=</span><span class="pp">[ </span><span class="ch">\t</span><span class="pp">]</span><span class="op">*</span><span class="vs">_</span><span class="pp">[A-Z0-9][A-Za-z0-9. ]</span><span class="op">{0,15}</span><span class="ch">\.</span><span class="vs">_</span><span class="ex">)</span><span class="vs">"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>speaker_tag   <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="dv">^\s</span><span class="op">*</span><span class="vs">_</span><span class="kw">(</span><span class="pp">[A-Z0-9][A-Za-z0-9. ]</span><span class="op">{0,15}</span><span class="kw">)</span><span class="ch">\.</span><span class="vs">_</span><span class="dv">\s</span><span class="op">*</span><span class="kw">(</span><span class="dv">.</span><span class="op">*</span><span class="kw">)</span><span class="vs">"</span>, re.S)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> scene_num, scene <span class="kw">in</span> <span class="bu">enumerate</span>(scenes, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> chunk <span class="kw">in</span> speaker_split.split(scene):</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> speaker_tag.match(chunk)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> m:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        speaker, speech <span class="op">=</span> m.groups()</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        speech <span class="op">=</span> clean_speech(speech).lower()</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(speech) <span class="op">&gt;</span> <span class="dv">1</span>:                      <span class="co"># drops empty "}" joint-speech rows</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>            rows.append({<span class="st">"scene"</span>: scene_num,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"speaker"</span>: speaker.strip().lower(),</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"lines"</span>: speech})</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> pd.DataFrame(rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="876ec1f2" class="cell" data-execution_count="6">
+<div id="006c566b" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(hamlet_df))</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df[<span class="st">"scene"</span>].nunique())</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df.head())</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df.tail())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Save it for next time</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project2_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="56fd8e85" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(hamlet_df))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df[<span class="st">"scene"</span>].nunique())</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df.head())</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df.tail())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>4288
+<pre><code>849
 14
-                                               lines  scene
-0  .--elsinore. a platform before the castle. nig...      1
-1                          on his post. enter to him      1
-2                              bernardo (l.h.)\n\n        1
-3                                               ber.      1
-4                                 who's there?\n\n        1
-                                                  lines  scene
-4283  , cruel\n    sergeant--sergeant being an offic...     14
-4284                                    live behind me!     14
-4285             ] survive me.]\n\n    [footnote v.81:      14
-4286                          quite o'ercrows my spirit     14
-4287  ;] overpowers, exults\n    over; no doubt an i...     14</code></pre>
+   scene speaker                                        lines
+0      1     ber                                 who's there?
+1      1    fran  nay, answer me: stand, and unfold yourself.
+2      1     ber                          long live the king!
+3      1    fran                                    bernardo?
+4      1     ber                                          he.
+     scene speaker                                              lines
+844     14     ham  the point envenom'd too! then, venom, to thy w...
+845     14    laer  he is justly serv'd; exchange forgiveness with...
+846     14     ham  heaven make thee free of it! i follow thee. yo...
+847     14     hor  never believe it: i am more an antique roman t...
+848     14     ham  as thou'rt a man,-- give me the cup: let go; b...</code></pre>
 </div>
 </div>
 <p>Write-Up Charles Kean in 1854 taken from Project Gutenberg. Link: https://www.gutenberg.org/cache/epub/27761/pg27761.txt. I did not edit any of the data I am using from part one to part two but during the next step there is a chance I narrow down my focus on certain acts and scenes in the play that highlight the character Ophelia because spoiler alert she dies before act 5. and there are many scenes that she is not in. What I did to clean the document is I cut off the header and footer, I split the document into scenes from the play, I did this instead of acts because I thought it would add more specificity when analyzing the text. Then I created my data frame where I split the document into rows which represents two columns so far. One is the line of dialogue that is spoken including who is saying and or a stage direction. The second column is the scene number the line resides in. I will most likely add more columns later but for now it’s helpful. Under this framework there are 4288 rows within hamlet_df. Then I turned it all lower case and removed empty strings. The way I split the rows will be very helpful for searching for full sections of passive versus active dialogue and assigning it to specific characters but there are a few instances throughout the play where _ which is how I more specifically split the lines is used within a line which means it splits one line of dialogue into two but I still think the good outweighs the bad. The problem left in my data is the decision of whether to keep the stage direction or not because at the moment I don’t know if later in my data collection I will need more context two lines of dialogue and whether the stage direction will be helpful. I think most likely what I’ll do is either cut it or at least add a column that designates who is saying each line and for the stage direction I will label it as such. There is nothing I regret cutting at the moment and I am more concerned about how much I kept but also I’m a hoarder by nature so this should be expected I guess.</p>
