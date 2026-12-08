@@ -20,17 +20,14 @@ print(len(hamlet_df))
 print(hamlet_df.head())
 print(hamlet_df.tail())
 ```
-I will analyze Hamlet to determine whether Ophelia speaks primarily passively or actively. I will answer the first question I asked in component 1 of the project: "How often does Ophelia speak in a passive voice in Hamlet?" I don't believe there will be a correlation because it would be such an extreme detail to be meticulous about when writing the play, but I want to know because if there is a pattern within her dialogue, I would find that fascinating. 
 ```{python}
 ophelia_df = hamlet_df[hamlet_df["speaker"].str.strip(".") == "oph"].copy()
-
 ophelia_df["line_number"] = ophelia_df.index
-
 word_pattern = re.compile(r"[a-z]+(?:['\-][a-z]+)*")
 ophelia_df["word"] = ophelia_df["lines"].apply(word_pattern.findall)
-
 ophelia_words = (
     ophelia_df[["line_number", "scene", "word"]].explode("word").dropna(subset=["word"]).reset_index(drop=True))
+
 print(len(ophelia_words))
 print(ophelia_words.head())
 print(ophelia_words.tail())
@@ -59,10 +56,7 @@ for idx, row in ophelia_df.iterrows():
 
 ophelia_words = pd.concat(frames, ignore_index=True)
 
-# spaCy treats punctuation and whitespace as tokens, so drop them
 ophelia_words = ophelia_words[~ophelia_words["POS"].isin(["PUNCT", "SPACE"])].reset_index(drop=True)
-
-# Put the identifying columns first
 ophelia_words = ophelia_words[["line_number", "scene", "text", "lemma", "POS", "morphology"]]
 ```
 ```{python}
@@ -90,15 +84,10 @@ print(hamlet_df[hamlet_df["is_passive"]]["lines"].head(5).tolist())
 ```{python}
 hamlet_df["speaker_clean"] = (hamlet_df["speaker"].str.strip(". ").str.title())
 
-# Count passive vs. active lines per speaker
 voice_counts = pd.crosstab(hamlet_df["speaker_clean"], hamlet_df["voice"])
-
-# Make sure both columns exist, then order speakers by total lines
 voice_counts = voice_counts.reindex(columns=["active", "passive"], fill_value=0)
 voice_counts["total"] = voice_counts.sum(axis=1)
 voice_counts = voice_counts.sort_values("total", ascending=False)
-
-# Keep the 10 speakers with the most lines so the chart stays readable
 top = voice_counts.head(10).drop(columns="total")
 
 plt.bar(top.index, top["active"], label="Active")
@@ -118,3 +107,14 @@ ophelia_words.to_csv("ophelia_words.csv", index=False, encoding="utf-8-sig")
 ```{python}
 hamlet_df.to_csv("project3_deweese_abagail.csv", index=False, encoding="utf-8-sig")
 ```
+1. Analysis Plan
+I will analyze Hamlet to determine whether Ophelia speaks primarily passively or actively. I will answer the first question I asked in component 1 of the project: "How often does Ophelia speak in a passive voice in Hamlet?" I don't believe there will be a correlation because it would be such an extreme detail to be meticulous about when writing the play, but I want to know because if there is a pattern within her dialogue, I would find that fascinating. 
+
+2. Data Check
+Both of my CSV's loaded correctly with right amount of rows. I had to change my code from the still messy phase and I did that in the project 2 qmd file. I used AI to help me identify how to remove all of the stage direction because I ended up deciding to remove all of that. I used AI to help me split specifically on every new line of dialougue and not have it split on weird places. The rest of the code stayed the same.
+
+3. Analyses
+Ok so I did two kinds of anaylsis, a short way and a long way. The long way consists of the code we learned in class. This includes me creating a new Opelia words data frame that broke the original hamlate df into only Ophelias words and then I found the lingustic properties of each word and what line it was from. This allowed me to go through each line to find the order/ way the dialougue was constructed to see whether it was active or passive. I then identified which words were stop words so I could remove that from my calculus of whether the line was passive or active. I used AI to help me both identify the word_pattern and to help me apply the analyze_lines function we created earlier to an existing data frame. I then created a shorter way to identify whether a line was active or passive by downloading and importing a package called PassivePy. This package allowed me to analyze the orignal hamlet_df to find whether each line was active or passive. This was a lot easier and what I ended up relying on for my data and the chart I created. I mostly just googled how to use the new ackage and used the python sight for direction.The result either way was that ophelia had zero passive lines only active.
+
+4. Interpretation
+The results of this research show that Ophelia solely speaks in active voice throughout Hamlet. This was against my inital prediction but in line with what I said in my analysis plan. I feel the most interesting part is that gertrude, the only other female character, also only spoke in active voice compared to most of the male characters. This makes me wonder if there still was some intention behind these result but I still doubt do to the diffculty. This result doesn't account for the fact that the version of hamlet this is based on is not a typical translation and the results may be skewed. It also doesn't account for how laguage may have changed from the 1500's to the 1800's to now. I would be intrested in doing further research with a better translation and possibly analyzing more characters and what context the lines are spoken within. 

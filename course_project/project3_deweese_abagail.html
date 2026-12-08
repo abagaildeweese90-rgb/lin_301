@@ -104,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="31e3c70c" class="cell" data-execution_count="1">
+<div id="c9d53bc9" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
@@ -116,7 +116,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="1226eaa8" class="cell" data-execution_count="2">
+<div id="6ae2cced" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> pd.read_csv(<span class="st">"project2_deweese_abagail.csv"</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span>
@@ -141,7 +141,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>I will analyze Hamlet to determine whether Ophelia speaks primarily passively or actively. I will answer the first question I asked in component 1 of the project: “How often does Ophelia speak in a passive voice in Hamlet?” I don’t believe there will be a correlation because it would be such an extreme detail to be meticulous about when writing the play, but I want to know because if there is a pattern within her dialogue, I would find that fascinating.</p>
-<div id="9357291b" class="cell" data-execution_count="3">
+<div id="fc4c9c66" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ophelia_df <span class="op">=</span> hamlet_df[hamlet_df[<span class="st">"speaker"</span>].<span class="bu">str</span>.strip(<span class="st">"."</span>) <span class="op">==</span> <span class="st">"oph"</span>].copy()</span>
@@ -175,7 +175,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 [ 3  6  8 11]</code></pre>
 </div>
 </div>
-<div id="615605bb" class="cell" data-execution_count="4">
+<div id="425de0f8" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> analyze_line(line, nlp):</span>
@@ -191,7 +191,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="ee029176" class="cell" data-execution_count="5">
+<div id="aaca862d" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>frames <span class="op">=</span> []</span>
@@ -210,14 +210,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>ophelia_words <span class="op">=</span> ophelia_words[[<span class="st">"line_number"</span>, <span class="st">"scene"</span>, <span class="st">"text"</span>, <span class="st">"lemma"</span>, <span class="st">"POS"</span>, <span class="st">"morphology"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="608cbc6c" class="cell" data-execution_count="6">
+<div id="4ea39731" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>stop_words <span class="op">=</span> nlp.Defaults.stop_words <span class="op">|</span> {<span class="st">"thou"</span>, <span class="st">"thee"</span>, <span class="st">"thy"</span>, <span class="st">"doth"</span>, <span class="st">"hath"</span>, <span class="st">"'tis"</span>}</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ophelia_words[<span class="st">"is_stop"</span>] <span class="op">=</span> ophelia_words[<span class="st">"text"</span>].<span class="bu">str</span>.lower().isin(stop_words)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="72e66873" class="cell" data-execution_count="7">
+<div id="5649698a" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(ophelia_words))</span>
@@ -254,7 +254,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 1050     True  </code></pre>
 </div>
 </div>
-<div id="07c52f7f" class="cell" data-execution_count="8">
+<div id="af21c0f2" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> hamlet_df.reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
@@ -310,7 +310,7 @@ Name: count, dtype: int64
 </div>
 </div>
 </div>
-<div id="cdad1570" class="cell" data-execution_count="9">
+<div id="2e70655c" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>hamlet_df[<span class="st">"speaker_clean"</span>] <span class="op">=</span> (hamlet_df[<span class="st">"speaker"</span>].<span class="bu">str</span>.strip(<span class="st">". "</span>).<span class="bu">str</span>.title())</span>
@@ -340,18 +340,18 @@ Name: count, dtype: int64
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="project3_deweese_abagail_files/figure-html/cell-10-output-1.png" width="663" height="472" class="figure-img"></p>
+<p><img src="hamlet_voice_chart.png" width="663" height="472" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="4a6580e5" class="cell" data-execution_count="10">
+<div id="9374f698" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>ophelia_words.to_csv(<span class="st">"ophelia_words.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="25bb39b6" class="cell" data-execution_count="11">
+<div id="6b3ba739" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project3_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
