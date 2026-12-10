@@ -104,19 +104,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="c9d53bc9" class="cell" data-execution_count="1">
+<div id="4f99398e" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> spacy</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>nlp <span class="op">=</span> spacy.load(<span class="st">"en_core_web_sm"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>nlp <span class="op">=</span> spacy.load(<span class="st">"en_core_web_lg"</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PassivePySrc <span class="im">import</span> PassivePy</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>passivepy <span class="op">=</span> PassivePy.PassivePyAnalyzer(spacy_model<span class="op">=</span><span class="st">"en_core_web_sm"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>passivepy <span class="op">=</span> PassivePy.PassivePyAnalyzer(spacy_model<span class="op">=</span><span class="st">"en_core_web_lg"</span>)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="6ae2cced" class="cell" data-execution_count="2">
+<div id="6527e202" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> pd.read_csv(<span class="st">"project2_deweese_abagail.csv"</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span>
@@ -140,23 +140,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 848     14     ham  as thou'rt a man,-- give me the cup: let go; b...</code></pre>
 </div>
 </div>
-<p>I will analyze Hamlet to determine whether Ophelia speaks primarily passively or actively. I will answer the first question I asked in component 1 of the project: “How often does Ophelia speak in a passive voice in Hamlet?” I don’t believe there will be a correlation because it would be such an extreme detail to be meticulous about when writing the play, but I want to know because if there is a pattern within her dialogue, I would find that fascinating.</p>
-<div id="fc4c9c66" class="cell" data-execution_count="3">
+<div id="c6e01baa" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ophelia_df <span class="op">=</span> hamlet_df[hamlet_df[<span class="st">"speaker"</span>].<span class="bu">str</span>.strip(<span class="st">"."</span>) <span class="op">==</span> <span class="st">"oph"</span>].copy()</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>ophelia_df[<span class="st">"line_number"</span>] <span class="op">=</span> ophelia_df.index</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>word_pattern <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="pp">[a-z]</span><span class="op">+</span>(?:<span class="pp">['</span><span class="ch">\-</span><span class="pp">][a-z]</span><span class="op">+</span>)<span class="op">*</span><span class="vs">"</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>ophelia_df[<span class="st">"word"</span>] <span class="op">=</span> ophelia_df[<span class="st">"lines"</span>].<span class="bu">apply</span>(word_pattern.findall)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ophelia_df[<span class="st">"line_number"</span>] <span class="op">=</span> ophelia_df.index</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>word_pattern <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="pp">[a-z]</span><span class="op">+</span>(?:<span class="pp">['</span><span class="ch">\-</span><span class="pp">][a-z]</span><span class="op">+</span>)<span class="op">*</span><span class="vs">"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>ophelia_df[<span class="st">"word"</span>] <span class="op">=</span> ophelia_df[<span class="st">"lines"</span>].<span class="bu">apply</span>(word_pattern.findall)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ophelia_words <span class="op">=</span> (</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    ophelia_df[[<span class="st">"line_number"</span>, <span class="st">"scene"</span>, <span class="st">"word"</span>]].explode(<span class="st">"word"</span>).dropna(subset<span class="op">=</span>[<span class="st">"word"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>))</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>ophelia_words <span class="op">=</span> (</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    ophelia_df[[<span class="st">"line_number"</span>, <span class="st">"scene"</span>, <span class="st">"word"</span>]].explode(<span class="st">"word"</span>).dropna(subset<span class="op">=</span>[<span class="st">"word"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>))</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(ophelia_words))</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ophelia_words.head())</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ophelia_words.tail())</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ophelia_words[<span class="st">"scene"</span>].unique())   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(ophelia_words))</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ophelia_words.head())</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ophelia_words.tail())</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ophelia_words[<span class="st">"scene"</span>].unique())   </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>1030
@@ -175,7 +172,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 [ 3  6  8 11]</code></pre>
 </div>
 </div>
-<div id="425de0f8" class="cell" data-execution_count="4">
+<div id="c76c72b3" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> analyze_line(line, nlp):</span>
@@ -191,7 +188,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="aaca862d" class="cell" data-execution_count="5">
+<div id="4060f9bc" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>frames <span class="op">=</span> []</span>
@@ -203,21 +200,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>ophelia_words <span class="op">=</span> pd.concat(frames, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># spaCy treats punctuation and whitespace as tokens, so drop them</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>ophelia_words <span class="op">=</span> ophelia_words[<span class="op">~</span>ophelia_words[<span class="st">"POS"</span>].isin([<span class="st">"PUNCT"</span>, <span class="st">"SPACE"</span>])].reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Put the identifying columns first</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>ophelia_words <span class="op">=</span> ophelia_words[[<span class="st">"line_number"</span>, <span class="st">"scene"</span>, <span class="st">"text"</span>, <span class="st">"lemma"</span>, <span class="st">"POS"</span>, <span class="st">"morphology"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>ophelia_words <span class="op">=</span> ophelia_words[<span class="op">~</span>ophelia_words[<span class="st">"POS"</span>].isin([<span class="st">"PUNCT"</span>, <span class="st">"SPACE"</span>])].reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>ophelia_words <span class="op">=</span> ophelia_words[[<span class="st">"line_number"</span>, <span class="st">"scene"</span>, <span class="st">"text"</span>, <span class="st">"lemma"</span>, <span class="st">"POS"</span>, <span class="st">"morphology"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="4ea39731" class="cell" data-execution_count="6">
+<div id="10218fb1" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>stop_words <span class="op">=</span> nlp.Defaults.stop_words <span class="op">|</span> {<span class="st">"thou"</span>, <span class="st">"thee"</span>, <span class="st">"thy"</span>, <span class="st">"doth"</span>, <span class="st">"hath"</span>, <span class="st">"'tis"</span>}</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ophelia_words[<span class="st">"is_stop"</span>] <span class="op">=</span> ophelia_words[<span class="st">"text"</span>].<span class="bu">str</span>.lower().isin(stop_words)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="5649698a" class="cell" data-execution_count="7">
+<div id="73dec551" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(ophelia_words))</span>
@@ -225,13 +219,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ophelia_words.tail())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>1051
-   line_number  scene   text  lemma   POS                        morphology  \
-0          122      3     do     do   AUX  Mood=Ind|Tense=Pres|VerbForm=Fin   
-1          122      3    you    you  PRON    Case=Nom|Person=2|PronType=Prs   
-2          122      3  doubt  doubt  VERB                      VerbForm=Inf   
-3          122      3   that   that  PRON          Number=Sing|PronType=Dem   
-4          124      3     no     no   ADV                                     
+<pre><code>1053
+   line_number  scene   text  lemma    POS                        morphology  \
+0          122      3     do     do    AUX  Mood=Ind|Tense=Pres|VerbForm=Fin   
+1          122      3    you    you   PRON    Case=Nom|Person=2|PronType=Prs   
+2          122      3  doubt  doubt   VERB                      VerbForm=Inf   
+3          122      3   that   that  SCONJ                                     
+4          124      3     no     no    ADV                                     
 
    is_stop  
 0     True  
@@ -240,21 +234,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 3     True  
 4     True  
       line_number  scene    text   lemma    POS               morphology  \
-1046          635     11  heaven  heaven  PROPN              Number=Sing   
-1047          635     11  heaven  heaven  PROPN              Number=Sing   
-1048          635     11      be      be   VERB  Tense=Pres|VerbForm=Fin   
-1049          635     11      wi      wi    ADJ               Degree=Pos   
-1050          635     11     you     you   PRON    Person=2|PronType=Prs   
+1048          635     11  heaven  heaven  PROPN              Number=Sing   
+1049          635     11  heaven  heaven  PROPN              Number=Sing   
+1050          635     11      be      be   VERB  Tense=Pres|VerbForm=Fin   
+1051          635     11      wi      wi  PROPN              Number=Sing   
+1052          635     11     you     you   PRON    Person=2|PronType=Prs   
 
       is_stop  
-1046    False  
-1047    False  
-1048     True  
+1048    False  
 1049    False  
-1050     True  </code></pre>
+1050     True  
+1051    False  
+1052     True  </code></pre>
 </div>
 </div>
-<div id="af21c0f2" class="cell" data-execution_count="8">
+<div id="46a2fdb4" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> hamlet_df.reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
@@ -277,9 +271,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 voice
 
-active     774
+active     773
 
-passive     75
+passive     76
 
 Name: count, dtype: int64
 
@@ -305,58 +299,59 @@ Name: count, dtype: int64
 
 9    fran                              not a mouse stirring.  active
 
-['it would be spoke to.', 'it is offended.', "in what particular thought to work, i know not; but in the gross and scope of mine opinion, this bodes some strange eruption to our state. in the most high and palmy state of rome, a little ere the mightiest julius fell, the graves stood tenantless, and the sheeted dead did squeak and gibber in the roman streets. re-enter ghost but, soft, behold! lo, where it comes again! i'll cross it, though it blast me. stay, illusion! if thou hast any sound, or use of voice, speak to me: if there be any good thing to be done, that may to thee do ease, and grace to me, speak to me: if thou art privy to thy country's fate, which, happily, foreknowing may avoid, o, speak! o, if thou hast uphoarded in thy life extorted treasure in the womb of earth, for which, they say, you spirits oft walk in death, speak of it:--stay, and speak!", 'enter the king and queen, preceded by polonius, hamlet, laertes, lords, ladies, and attendants.', "though yet of hamlet our dear brother's death the memory be green; and that it us befitted to bear our hearts in grief, and our whole kingdom to be contracted in one brow of woe; yet so far hath discretion fought with nature, that we with wisest sorrow think on him, together with remembrance of ourselves. therefore our sometime sister, now our queen, the imperial jointress of this warlike state, have we, as 'twere with a defeated joy, taken to wife: nor have we herein barr'd your better wisdoms, which have freely gone with this affair along:--for all, our thanks. and now, laertes, what's the news with you? you told us of some suit; what is't, laertes?"]
+['it would be spoke to.', 'it is offended.', "in what particular thought to work, i know not; but in the gross and scope of mine opinion, this bodes some strange eruption to our state. in the most high and palmy state of rome, a little ere the mightiest julius fell, the graves stood tenantless, and the sheeted dead did squeak and gibber in the roman streets. re-enter ghost but, soft, behold! lo, where it comes again! i'll cross it, though it blast me. stay, illusion! if thou hast any sound, or use of voice, speak to me: if there be any good thing to be done, that may to thee do ease, and grace to me, speak to me: if thou art privy to thy country's fate, which, happily, foreknowing may avoid, o, speak! o, if thou hast uphoarded in thy life extorted treasure in the womb of earth, for which, they say, you spirits oft walk in death, speak of it:--stay, and speak!", "though yet of hamlet our dear brother's death the memory be green; and that it us befitted to bear our hearts in grief, and our whole kingdom to be contracted in one brow of woe; yet so far hath discretion fought with nature, that we with wisest sorrow think on him, together with remembrance of ourselves. therefore our sometime sister, now our queen, the imperial jointress of this warlike state, have we, as 'twere with a defeated joy, taken to wife: nor have we herein barr'd your better wisdoms, which have freely gone with this affair along:--for all, our thanks. and now, laertes, what's the news with you? you told us of some suit; what is't, laertes?", "your loves, as mine to you: farewell. my father's spirit in arms! all is not well; i doubt some foul play: 'would the night were come; till then sit still, my soul: foul deeds will rise, though all the earth o'erwhelm them, to men's eyes."]
 </pre>
 </div>
 </div>
 </div>
-<div id="2e70655c" class="cell" data-execution_count="9">
+<div id="1ce52646" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>hamlet_df[<span class="st">"speaker_clean"</span>] <span class="op">=</span> (hamlet_df[<span class="st">"speaker"</span>].<span class="bu">str</span>.strip(<span class="st">". "</span>).<span class="bu">str</span>.title())</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Count passive vs. active lines per speaker</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> pd.crosstab(hamlet_df[<span class="st">"speaker_clean"</span>], hamlet_df[<span class="st">"voice"</span>])</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Make sure both columns exist, then order speakers by total lines</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> voice_counts.reindex(columns<span class="op">=</span>[<span class="st">"active"</span>, <span class="st">"passive"</span>], fill_value<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>voice_counts[<span class="st">"total"</span>] <span class="op">=</span> voice_counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> voice_counts.sort_values(<span class="st">"total"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep the 10 speakers with the most lines so the chart stays readable</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> voice_counts.head(<span class="dv">10</span>).drop(columns<span class="op">=</span><span class="st">"total"</span>)</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>plt.bar(top.index, top[<span class="st">"active"</span>], label<span class="op">=</span><span class="st">"Active"</span>)</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>plt.bar(top.index, top[<span class="st">"passive"</span>], label<span class="op">=</span><span class="st">"Passive"</span>)</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Passive vs. Active Lines by Character in Hamlet"</span>)</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Character"</span>)</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Number of lines"</span>)</span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>)</span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"hamlet_voice_chart.png"</span>)</span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> pd.crosstab(hamlet_df[<span class="st">"speaker_clean"</span>], hamlet_df[<span class="st">"voice"</span>])</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> voice_counts.reindex(columns<span class="op">=</span>[<span class="st">"active"</span>, <span class="st">"passive"</span>], fill_value<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>voice_counts[<span class="st">"total"</span>] <span class="op">=</span> voice_counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> voice_counts.sort_values(<span class="st">"total"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> voice_counts.head(<span class="dv">10</span>).drop(columns<span class="op">=</span><span class="st">"total"</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>plt.bar(top.index, top[<span class="st">"active"</span>], label<span class="op">=</span><span class="st">"Active"</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>plt.bar(top.index, top[<span class="st">"passive"</span>], label<span class="op">=</span><span class="st">"Passive"</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Passive vs. Active Lines by Character in Hamlet"</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Character"</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Number of lines"</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"hamlet_voice_chart.png"</span>)</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="hamlet_voice_chart.png" width="663" height="472" class="figure-img"></p>
+<p><img src="project3_deweese_abagail_files/figure-html/cell-10-output-1.png" width="663" height="472" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="9374f698" class="cell" data-execution_count="10">
+<div id="82baec6e" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>ophelia_words.to_csv(<span class="st">"ophelia_words.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="6b3ba739" class="cell" data-execution_count="11">
+<div id="7c3e1619" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project3_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<ol type="1">
+<li><p>Analysis Plan I will analyze Hamlet to determine whether Ophelia speaks primarily passively or actively. I will answer the first question I asked in component 1 of the project: “How often does Ophelia speak in a passive voice in Hamlet?” I don’t believe there will be a correlation because it would be such an extreme detail to be meticulous about when writing the play, but I want to know because if there is a pattern within her dialogue, I would find that fascinating.</p></li>
+<li><p>Data Check Both of my CSV’s loaded correctly with right amount of rows. I had to change my code from the still messy phase and I did that in the project 2 qmd file. I used AI to help me identify how to remove all of the stage direction because I ended up deciding to remove all of that. I used AI to help me split specifically on every new line of dialougue and not have it split on weird places. The rest of the code stayed the same.</p></li>
+<li><p>Analyses Ok so I did two kinds of anaylsis, a short way and a long way. The long way consists of the code we learned in class. This includes me creating a new Opelia words data frame that broke the original hamlate df into only Ophelias words and then I found the lingustic properties of each word and what line it was from. This allowed me to go through each line to find the order/ way the dialougue was constructed to see whether it was active or passive. I then identified which words were stop words so I could remove that from my calculus of whether the line was passive or active. I used AI to help me both identify the word_pattern and to help me apply the analyze_lines function we created earlier to an existing data frame. I then created a shorter way to identify whether a line was active or passive by downloading and importing a package called PassivePy. This package allowed me to analyze the orignal hamlet_df to find whether each line was active or passive. This was a lot easier and what I ended up relying on for my data and the chart I created. I mostly just googled how to use the new ackage and used the python sight for direction.The result either way was that ophelia had zero passive lines only active.</p></li>
+<li><p>Interpretation The results of this research show that Ophelia solely speaks in active voice throughout Hamlet. This was against my inital prediction but in line with what I said in my analysis plan. I feel the most interesting part is that gertrude, the only other female character, also only spoke in active voice compared to most of the male characters. This makes me wonder if there still was some intention behind these result but I still doubt do to the diffculty. This result doesn’t account for the fact that the version of hamlet this is based on is not a typical translation and the results may be skewed. It also doesn’t account for how laguage may have changed from the 1500’s to the 1800’s to now. I would be intrested in doing further research with a better translation and possibly analyzing more characters and what context the lines are spoken within.</p></li>
+</ol>
 
 </main>
 <!-- /main column -->
