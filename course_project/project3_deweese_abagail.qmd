@@ -82,9 +82,7 @@ print(hamlet_df[["speaker", "lines", "voice"]].head(10))
 print(hamlet_df[hamlet_df["is_passive"]]["lines"].head(5).tolist())
 ```
 ```{python}
-hamlet_df["speaker_clean"] = (hamlet_df["speaker"].str.strip(". ").str.title())
-
-voice_counts = pd.crosstab(hamlet_df["speaker_clean"], hamlet_df["voice"])
+voice_counts = pd.crosstab(hamlet_df["speaker"], hamlet_df["voice"])
 voice_counts = voice_counts.reindex(columns=["active", "passive"], fill_value=0)
 voice_counts["total"] = voice_counts.sum(axis=1)
 voice_counts = voice_counts.sort_values("total", ascending=False)
