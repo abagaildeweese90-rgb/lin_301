@@ -105,7 +105,6 @@ plt.savefig("hamlet_voice_chart.png")
 plt.show()
 ```
 ```{python}
-# keep characters with enough speeches for a meaningful percentage
 plot_data = voice_ratio[voice_ratio["total"] >= 20].sort_values("percent_passive")
 
 passive = plot_data["percent_passive"]
@@ -115,7 +114,6 @@ fig, ax = plt.subplots(figsize=(9, max(4, 0.4 * len(plot_data))))
 ax.barh(plot_data.index, passive, color="darkorange", label="Passive")
 ax.barh(plot_data.index, active, left=passive, color="lightsteelblue", label="Active")
 
-# label each bar with passive:active counts
 for y, (p, a) in enumerate(zip(plot_data["passive"], plot_data["active"])):
     ax.text(101, y, f"{p}:{a}", va="center", fontsize=9)
 
