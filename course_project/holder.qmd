@@ -88,8 +88,6 @@ plt.show()
 
 
 ```
-hamlet_df.loc[[132, 386, 394], "voice"] = "passive"
-hamlet_df.loc[[637], "voice"] = "active"
-hamlet_df.loc[[132, 386, 394], "voice"] = "passive"
+hamlet_df.loc[[146, 278, 485, 493, 699, 1070, ], "voice"] = "passive"
 ```
 

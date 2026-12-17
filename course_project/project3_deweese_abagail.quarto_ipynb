@@ -1,0 +1,143 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"project3_deweese_abagail\"\n",
+        "format:\n",
+        "  html:\n",
+        "    code-fold: true\n",
+        "jupyter: python3\n",
+        "---"
+      ],
+      "id": "1eb00000"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import re\n",
+        "import pandas as pd\n",
+        "import spacy\n",
+        "\n",
+        "nlp = spacy.load(\"en_core_web_lg\")\n",
+        "\n",
+        "hamlet_df = pd.read_csv(\"project2_deweese_abagail.csv\", encoding=\"utf-8-sig\")\n",
+        "hamlet_df = hamlet_df.dropna(subset=[\"lines\"]).reset_index(drop=True)"
+      ],
+      "id": "f7912ff6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Dependency labels spaCy gives to passive constructions\n",
+        "PASSIVE_DEPS = {\"nsubjpass\", \"csubjpass\", \"auxpass\"}\n",
+        "\n",
+        "def analyze_voice(doc):\n",
+        "    sentences = list(doc.sents)\n",
+        "    matches = []\n",
+        "    passive_sentences = 0\n",
+        "\n",
+        "    for sent in sentences:\n",
+        "        # The head of a passive label is the passive verb.\n",
+        "        # A set keeps each verb from being counted twice.\n",
+        "        verbs = {token.head for token in sent if token.dep_ in PASSIVE_DEPS}\n",
+        "\n",
+        "        if verbs:\n",
+        "            passive_sentences += 1\n",
+        "\n",
+        "        for verb in sorted(verbs, key=lambda t: t.i):\n",
+        "            parts = [c for c in verb.children if c.dep_ in PASSIVE_DEPS]\n",
+        "            parts.append(verb)\n",
+        "            parts.sort(key=lambda t: t.i)\n",
+        "            matches.append(\" \".join(t.text for t in parts))\n",
+        "\n",
+        "    return {\n",
+        "        \"voice\": \"passive\" if passive_sentences else \"active\",\n",
+        "        \"sentence_count\": len(sentences),\n",
+        "        \"passive_sentences\": passive_sentences,\n",
+        "        \"passive_matches\": \"; \".join(matches),\n",
+        "    }"
+      ],
+      "id": "2e0aa9d5",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "results = pd.DataFrame(\n",
+        "    [analyze_voice(doc) for doc in nlp.pipe(hamlet_df[\"lines\"])],\n",
+        "    index=hamlet_df.index,\n",
+        ")\n",
+        "hamlet_df[results.columns] = results"
+      ],
+      "id": "9cf9debb",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Overall totals\n",
+        "print(hamlet_df[\"voice\"].value_counts())\n",
+        "\n",
+        "# Speeches of each type per character\n",
+        "voice_counts = pd.crosstab(hamlet_df[\"speaker\"], hamlet_df[\"voice\"])\n",
+        "print(voice_counts)\n",
+        "\n",
+        "# Spot-check what was flagged as passive\n",
+        "print(hamlet_df.loc[hamlet_df[\"voice\"] == \"passive\",\n",
+        "                    [\"speaker\", \"passive_matches\"]].head(15))"
+      ],
+      "id": "20b6172e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "hamlet_df.to_csv(\"project3_deweese_abagail.csv\", index=False, encoding=\"utf-8-sig\")"
+      ],
+      "id": "7942172b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "1. Analysis Plan\n",
+        "I will analyze Hamlet to determine whether Ophelia speaks primarily passively or actively. I will answer the first question I asked in component 1 of the project: \"How often does Ophelia speak in a passive voice in Hamlet?\" I don't believe there will be a correlation because it would be such an extreme detail to be meticulous about when writing the play, but I want to know because if there is a pattern within her dialogue, I would find that fascinating. \n",
+        "\n",
+        "2. Data Check\n",
+        "Both of my CSV's loaded correctly with right amount of rows. I had to change my code from the still messy phase and I did that in the project 2 qmd file. I used AI to help me identify how to remove all of the stage direction because I ended up deciding to remove all of that. I used AI to help me split specifically on every new line of dialougue and not have it split on weird places. The rest of the code stayed the same.\n",
+        "\n",
+        "3. Analyses\n",
+        "Ok so I did two kinds of anaylsis, a short way and a long way. The long way consists of the code we learned in class. This includes me creating a new Opelia words data frame that broke the original hamlate df into only Ophelias words and then I found the lingustic properties of each word and what line it was from. This allowed me to go through each line to find the order/ way the dialougue was constructed to see whether it was active or passive. I then identified which words were stop words so I could remove that from my calculus of whether the line was passive or active. I used AI to help me both identify the word_pattern and to help me apply the analyze_lines function we created earlier to an existing data frame. I then created a shorter way to identify whether a line was active or passive by downloading and importing a package called PassivePy. This package allowed me to analyze the orignal hamlet_df to find whether each line was active or passive. This was a lot easier and what I ended up relying on for my data and the chart I created. I mostly just googled how to use the new ackage and used the python sight for direction.The result either way was that ophelia had zero passive lines only active.\n",
+        "\n",
+        "4. Interpretation\n",
+        "The results of this research show that Ophelia solely speaks in active voice throughout Hamlet. This was against my inital prediction but in line with what I said in my analysis plan. I feel the most interesting part is that gertrude, the only other female character, also only spoke in active voice compared to most of the male characters. This makes me wonder if there still was some intention behind these result but I still doubt do to the diffculty. This result doesn't account for the fact that the version of hamlet this is based on is not a typical translation and the results may be skewed. It also doesn't account for how laguage may have changed from the 1500's to the 1800's to now. I would be intrested in doing further research with a better translation and possibly analyzing more characters and what context the lines are spoken within. "
+      ],
+      "id": "4768be82"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "/Library/Frameworks/Python.framework/Versions/3.14/share/jupyter/kernels/python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

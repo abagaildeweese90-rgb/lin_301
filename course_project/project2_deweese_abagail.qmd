@@ -11,49 +11,146 @@ import re
 import pandas as pd
 ```
 ```{python}
-with open("hamlet.txt", "r", encoding="utf-8") as f:
-    hamlet_lines = f.readlines()
+with open("hamlet.txt", "r", encoding="utf-8-sig") as f:
+    hamlet_lines = f.read().splitlines()
 
-while not hamlet_lines[0].startswith("*** START"):
-    hamlet_lines = hamlet_lines[1:]
-hamlet_lines = hamlet_lines[1:]
-
-while not hamlet_lines[-1].startswith("THE END."):
-    hamlet_lines = hamlet_lines[:-1]
-clean_text = "".join(hamlet_lines)
-hamlet_text = re.sub(r'",', '', clean_text)
+# keep only the play (drop Gutenberg header, scanner's notes and license)
+start = next(i for i, l in enumerate(hamlet_lines) if l.startswith("Actus Primus"))
+end = next(i for i, l in enumerate(hamlet_lines) if l.startswith("FINIS."))
+hamlet_lines = hamlet_lines[start + 1:end]
 ```
 ```{python}
-scenes = re.split(r"\nSCENE [IVXL]+", hamlet_text)
-scenes = scenes[1:]
+# The Folio only labels a few scenes, so mark the 20 modern scenes by the
+# stage direction that opens each one (scene 1 starts at the top).
+scene_starts = [
+    r"Enter Claudius King.*", r"Enter Laertes and Ophelia\.",
+    r"Enter Hamlet, Horatio, Marcellus\.", r"Enter Ghost and Hamlet\.",
+    r"Enter Polonius, and Reynoldo\.", r"Enter King, Queene, Rosincrane.*",
+    r"Enter King, Queene, Polonius, Ophelia, Rosincrance,",
+    r"Enter Hamlet, and two or three.*",
+    r"Enter King, Rosincrance, and Guildensterne\.",
+    r"Enter Queene and Polonius\.", r"Enter King\.", r"Enter Hamlet\.",
+    r"Enter King\.", r"Enter Fortinbras with.*", r"Enter Queene and Horatio\.",
+    r"Enter Horatio, with an Attendant\.", r"Enter King and Laertes\.",
+    r"Enter two Clownes\.", r"Enter Hamlet and Horatio",
+]
+
+# Folio abbreviations -> one name per character
+aliases = {
+    "hamlet": ["Ham", "Ha", "Hamlet"],
+    "horatio": ["Hor", "Hora", "Horat"],
+    "king": ["King", "Kin", "K"],
+    "queen": ["Queene", "Queen", "Qu"],
+    "ophelia": ["Ophel", "Ophe"],
+    "polonius": ["Pol", "Polon"],
+    "laertes": ["Laer", "La"],
+    "barnardo": ["Barnardo", "Barn", "Bar"],
+    "francisco": ["Fran", "Fra"],
+    "marcellus": ["Mar", "Marcell"],
+    "ghost": ["Gho", "Ghost"],
+    "rosencrantz": ["Rosin", "Ro"],
+    "guildenstern": ["Guil", "Guild"],
+    "reynoldo": ["Reynol"],
+    "voltemand": ["Volt"],
+    "first player": ["1.Play", "1.Player", "Play"],
+    "player queen": ["Bap", "Bapt"],
+    "lucianus": ["Lucian"],
+    "clown": ["Clown", "Clo", "Clowne sings"],
+    "other clown": ["Other"],
+    "priest": ["Priest"],
+    "osric": ["Osr", "Osricke"],
+    "fortinbras": ["For", "Fortin"],
+    "captain": ["Cap"],
+    "ambassador": ["Amb"],
+    "messenger": ["Mes"],
+    "servant": ["Ser"],
+    "sailor": ["Say"],
+    "gentleman": ["Gen"],
+    "all": ["All", "Al"],
+    "both": ["Both"],
+    "horatio and marcellus": ["Hor. & Mar. within"],
+    "gentlemen": ["Gentlemen within"],
+}
+tag_to_name = {tag: name for name, tags in aliases.items() for tag in tags}
 ```
 ```{python}
+# A new speech is an INDENTED line that starts with a known speaker tag
+tags = "|".join(re.escape(t) for t in sorted(tag_to_name, key=len, reverse=True))
+speaker_tag = re.compile(rf"^[ \t]{{2,}}({tags})\.(?:\s+|$)(.*)")
+
+# Stage directions start at the margin and run until the next blank line or speech
+direction = re.compile(
+    r"^(?:(?:Enter|Exit|Exeunt|Manet|Flourish|Hoboyes|Danish March|March afarre|"
+    r"Ghost beckens|Ghost cries|A [Nn]oise|Noise within|Killes Polonius|"
+    r"They play|Prepare to play|Trumpets sound|Hurts the King|King Dyes|Dyes|"
+    r"Reads the Letter|The Letter|Powres the|Leaps in|In scuffling)\b"
+    r"|(?:Sleepes|Sings\.|Play\.)\s*$)")
+heading = re.compile(r"^(?:Actus|Scena|Scoena)\b")
+
 def clean_speech(text):
-    text = re.sub(r"\[[^\]]*\]", " ", text, flags=re.S)
-    text = re.sub(r"\(\s*_[^)]*\)", " ", text, flags=re.S)           
-    text = re.sub(r"\(\s*[LRCUE.H0-9 ]{1,12}\s*\)", " ", text)      
-    text = text.replace("_", "")
-    text = text.replace("}", " ")
+    text = re.sub(r"[\[\]]", "", text)          # L[ord] -> Lord, fro[m] -> from
     return re.sub(r"\s+", " ", text).strip()
-```
-```{python}
-speaker_split = re.compile(r"(?m)^(?=[ \t]*_[A-Z0-9][A-Za-z0-9. ]{0,15}\._)")
-speaker_tag   = re.compile(r"^\s*_([A-Z0-9][A-Za-z0-9. ]{0,15})\._\s*(.*)", re.S)
 
 rows = []
-for scene_num, scene in enumerate(scenes, start=1):
-    for chunk in speaker_split.split(scene):
-        m = speaker_tag.match(chunk)
-        if not m:
-            continue
-        speaker, speech = m.groups()
-        speech = clean_speech(speech).lower()
-        if len(speech) > 1:                      # drops empty "}" joint-speech rows
-            rows.append({"scene": scene_num,
-                         "speaker": speaker.strip().lower(),
-                         "lines": speech})
+scene, speaker, speech = 1, None, []
+in_direction = in_play = False
 
+def save_speech():
+    text = clean_speech(" ".join(speech)).lower()
+    if speaker and len(text) > 1:
+        name = speaker
+        if in_play and name in ("king", "queen"):   # the play-within-the-play
+            name = "player " + name
+        rows.append({"scene": scene, "speaker": name, "lines": text})
+    speech.clear()
+
+for line in hamlet_lines:
+    m = speaker_tag.match(line)
+    if m:
+        save_speech()
+        if "Madam, how like you this Play" in line:   # play-within-the-play is over
+            in_play = False
+        speaker = tag_to_name[m.group(1)]
+        speech.append(m.group(2))
+        in_direction = False
+        continue
+    if not line.strip():
+        in_direction = False
+        continue
+    if heading.match(line):
+        in_direction = False
+        continue
+
+    # new scene?
+    if scene <= len(scene_starts) and re.fullmatch(scene_starts[scene - 1], line.strip()):
+        save_speech()
+        scene += 1
+        speaker = None
+
+    if direction.match(line):
+        if line.startswith("Enter King and his Queene"):
+            save_speech()
+            in_play = True
+        if line.startswith("Enter Prologue"):
+            save_speech()
+            speaker = "prologue"
+        in_direction = True
+        continue
+
+    if not in_direction:
+        speech.append(line)
+
+save_speech()
 hamlet_df = pd.DataFrame(rows)
+```
+```{python}
+# Checks
+print("scenes found:", hamlet_df["scene"].nunique(), "(expect 20)")
+print(hamlet_df["speaker"].value_counts())
+```
+```{python}
+# Save it for next time
+hamlet_df.to_csv("project2_deweese_abagail.csv", index=False, encoding="utf-8-sig")
 ```
 ```{python}
 # 4. Save it for next time

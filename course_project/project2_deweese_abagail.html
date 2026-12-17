@@ -104,100 +104,240 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="af39b45d" class="cell" data-execution_count="1">
+<div id="d4334e4a" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="5505125e" class="cell" data-execution_count="2">
+<div id="165d0739" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"hamlet.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    hamlet_lines <span class="op">=</span> f.readlines()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"hamlet.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>) <span class="im">as</span> f:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    hamlet_lines <span class="op">=</span> f.read().splitlines()</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="kw">not</span> hamlet_lines[<span class="dv">0</span>].startswith(<span class="st">"*** START"</span>):</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    hamlet_lines <span class="op">=</span> hamlet_lines[<span class="dv">1</span>:]</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>hamlet_lines <span class="op">=</span> hamlet_lines[<span class="dv">1</span>:]</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="kw">not</span> hamlet_lines[<span class="op">-</span><span class="dv">1</span>].startswith(<span class="st">"THE END."</span>):</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    hamlet_lines <span class="op">=</span> hamlet_lines[:<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>clean_text <span class="op">=</span> <span class="st">""</span>.join(hamlet_lines)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>hamlet_text <span class="op">=</span> re.sub(<span class="vs">r'",'</span>, <span class="st">''</span>, clean_text)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># keep only the play (drop Gutenberg header, scanner's notes and license)</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>start <span class="op">=</span> <span class="bu">next</span>(i <span class="cf">for</span> i, l <span class="kw">in</span> <span class="bu">enumerate</span>(hamlet_lines) <span class="cf">if</span> l.startswith(<span class="st">"Actus Primus"</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>end <span class="op">=</span> <span class="bu">next</span>(i <span class="cf">for</span> i, l <span class="kw">in</span> <span class="bu">enumerate</span>(hamlet_lines) <span class="cf">if</span> l.startswith(<span class="st">"FINIS."</span>))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>hamlet_lines <span class="op">=</span> hamlet_lines[start <span class="op">+</span> <span class="dv">1</span>:end]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="c6bf5263" class="cell" data-execution_count="3">
+<div id="bdcf802b" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>scenes <span class="op">=</span> re.split(<span class="vs">r"</span><span class="ch">\n</span><span class="vs">SCENE </span><span class="pp">[IVXL]</span><span class="op">+</span><span class="vs">"</span>, hamlet_text)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>scenes <span class="op">=</span> scenes[<span class="dv">1</span>:]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The Folio only labels a few scenes, so mark the 20 modern scenes by the</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># stage direction that opens each one (scene 1 starts at the top).</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>scene_starts <span class="op">=</span> [</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter Claudius King</span><span class="dv">.</span><span class="op">*</span><span class="vs">"</span>, <span class="vs">r"Enter Laertes and Ophelia</span><span class="ch">\.</span><span class="vs">"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter Hamlet, Horatio, Marcellus</span><span class="ch">\.</span><span class="vs">"</span>, <span class="vs">r"Enter Ghost and Hamlet</span><span class="ch">\.</span><span class="vs">"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter Polonius, and Reynoldo</span><span class="ch">\.</span><span class="vs">"</span>, <span class="vs">r"Enter King, Queene, Rosincrane</span><span class="dv">.</span><span class="op">*</span><span class="vs">"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter King, Queene, Polonius, Ophelia, Rosincrance,"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter Hamlet, and two or three</span><span class="dv">.</span><span class="op">*</span><span class="vs">"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter King, Rosincrance, and Guildensterne</span><span class="ch">\.</span><span class="vs">"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter Queene and Polonius</span><span class="ch">\.</span><span class="vs">"</span>, <span class="vs">r"Enter King</span><span class="ch">\.</span><span class="vs">"</span>, <span class="vs">r"Enter Hamlet</span><span class="ch">\.</span><span class="vs">"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter King</span><span class="ch">\.</span><span class="vs">"</span>, <span class="vs">r"Enter Fortinbras with</span><span class="dv">.</span><span class="op">*</span><span class="vs">"</span>, <span class="vs">r"Enter Queene and Horatio</span><span class="ch">\.</span><span class="vs">"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter Horatio, with an Attendant</span><span class="ch">\.</span><span class="vs">"</span>, <span class="vs">r"Enter King and Laertes</span><span class="ch">\.</span><span class="vs">"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Enter two Clownes</span><span class="ch">\.</span><span class="vs">"</span>, <span class="vs">r"Enter Hamlet and Horatio"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Folio abbreviations -&gt; one name per character</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>aliases <span class="op">=</span> {</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hamlet"</span>: [<span class="st">"Ham"</span>, <span class="st">"Ha"</span>, <span class="st">"Hamlet"</span>],</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"horatio"</span>: [<span class="st">"Hor"</span>, <span class="st">"Hora"</span>, <span class="st">"Horat"</span>],</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"king"</span>: [<span class="st">"King"</span>, <span class="st">"Kin"</span>, <span class="st">"K"</span>],</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"queen"</span>: [<span class="st">"Queene"</span>, <span class="st">"Queen"</span>, <span class="st">"Qu"</span>],</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ophelia"</span>: [<span class="st">"Ophel"</span>, <span class="st">"Ophe"</span>],</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"polonius"</span>: [<span class="st">"Pol"</span>, <span class="st">"Polon"</span>],</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"laertes"</span>: [<span class="st">"Laer"</span>, <span class="st">"La"</span>],</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"barnardo"</span>: [<span class="st">"Barnardo"</span>, <span class="st">"Barn"</span>, <span class="st">"Bar"</span>],</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"francisco"</span>: [<span class="st">"Fran"</span>, <span class="st">"Fra"</span>],</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"marcellus"</span>: [<span class="st">"Mar"</span>, <span class="st">"Marcell"</span>],</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ghost"</span>: [<span class="st">"Gho"</span>, <span class="st">"Ghost"</span>],</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rosencrantz"</span>: [<span class="st">"Rosin"</span>, <span class="st">"Ro"</span>],</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"guildenstern"</span>: [<span class="st">"Guil"</span>, <span class="st">"Guild"</span>],</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"reynoldo"</span>: [<span class="st">"Reynol"</span>],</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"voltemand"</span>: [<span class="st">"Volt"</span>],</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"first player"</span>: [<span class="st">"1.Play"</span>, <span class="st">"1.Player"</span>, <span class="st">"Play"</span>],</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"player queen"</span>: [<span class="st">"Bap"</span>, <span class="st">"Bapt"</span>],</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"lucianus"</span>: [<span class="st">"Lucian"</span>],</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"clown"</span>: [<span class="st">"Clown"</span>, <span class="st">"Clo"</span>, <span class="st">"Clowne sings"</span>],</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"other clown"</span>: [<span class="st">"Other"</span>],</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"priest"</span>: [<span class="st">"Priest"</span>],</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">"osric"</span>: [<span class="st">"Osr"</span>, <span class="st">"Osricke"</span>],</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fortinbras"</span>: [<span class="st">"For"</span>, <span class="st">"Fortin"</span>],</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"captain"</span>: [<span class="st">"Cap"</span>],</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ambassador"</span>: [<span class="st">"Amb"</span>],</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"messenger"</span>: [<span class="st">"Mes"</span>],</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"servant"</span>: [<span class="st">"Ser"</span>],</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sailor"</span>: [<span class="st">"Say"</span>],</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gentleman"</span>: [<span class="st">"Gen"</span>],</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">"all"</span>: [<span class="st">"All"</span>, <span class="st">"Al"</span>],</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">"both"</span>: [<span class="st">"Both"</span>],</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="st">"horatio and marcellus"</span>: [<span class="st">"Hor. &amp; Mar. within"</span>],</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="st">"gentlemen"</span>: [<span class="st">"Gentlemen within"</span>],</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>tag_to_name <span class="op">=</span> {tag: name <span class="cf">for</span> name, tags <span class="kw">in</span> aliases.items() <span class="cf">for</span> tag <span class="kw">in</span> tags}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="68bad104" class="cell" data-execution_count="4">
+<div id="363adc48" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clean_speech(text):</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\[</span><span class="pp">[^</span><span class="ch">\]</span><span class="pp">]</span><span class="op">*</span><span class="ch">\]</span><span class="vs">"</span>, <span class="st">" "</span>, text, flags<span class="op">=</span>re.S)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\(</span><span class="dv">\s</span><span class="op">*</span><span class="vs">_</span><span class="pp">[^)]</span><span class="op">*</span><span class="ch">\)</span><span class="vs">"</span>, <span class="st">" "</span>, text, flags<span class="op">=</span>re.S)           </span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="ch">\(</span><span class="dv">\s</span><span class="op">*</span><span class="pp">[LRCUE.H0-9 ]</span><span class="op">{1,12}</span><span class="dv">\s</span><span class="op">*</span><span class="ch">\)</span><span class="vs">"</span>, <span class="st">" "</span>, text)      </span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> text.replace(<span class="st">"_"</span>, <span class="st">""</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> text.replace(<span class="st">"}"</span>, <span class="st">" "</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> re.sub(<span class="vs">r"</span><span class="dv">\s</span><span class="op">+</span><span class="vs">"</span>, <span class="st">" "</span>, text).strip()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A new speech is an INDENTED line that starts with a known speaker tag</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>tags <span class="op">=</span> <span class="st">"|"</span>.join(re.escape(t) <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">sorted</span>(tag_to_name, key<span class="op">=</span><span class="bu">len</span>, reverse<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>speaker_tag <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">rf"</span><span class="dv">^</span><span class="pp">[ </span><span class="ch">\t</span><span class="pp">]</span><span class="ch">{{</span><span class="op">2,</span><span class="ch">}}</span><span class="kw">(</span><span class="sc">{</span>tags<span class="sc">}</span><span class="kw">)</span><span class="ch">\.</span>(?:<span class="dv">\s</span><span class="op">+</span><span class="cf">|</span><span class="dv">$</span>)<span class="kw">(</span><span class="dv">.</span><span class="op">*</span><span class="kw">)</span><span class="vs">"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Stage directions start at the margin and run until the next blank line or speech</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>direction <span class="op">=</span> re.<span class="bu">compile</span>(</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"</span><span class="dv">^</span>(?:(?:<span class="vs">Enter</span><span class="cf">|</span><span class="vs">Exit</span><span class="cf">|</span><span class="vs">Exeunt</span><span class="cf">|</span><span class="vs">Manet</span><span class="cf">|</span><span class="vs">Flourish</span><span class="cf">|</span><span class="vs">Hoboyes</span><span class="cf">|</span><span class="vs">Danish March</span><span class="cf">|</span><span class="vs">March afarre</span><span class="cf">|</span><span class="vs">"</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Ghost beckens</span><span class="cf">|</span><span class="vs">Ghost cries</span><span class="cf">|</span><span class="vs">A </span><span class="pp">[Nn]</span><span class="vs">oise</span><span class="cf">|</span><span class="vs">Noise within</span><span class="cf">|</span><span class="vs">Killes Polonius</span><span class="cf">|</span><span class="vs">"</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"They play</span><span class="cf">|</span><span class="vs">Prepare to play</span><span class="cf">|</span><span class="vs">Trumpets sound</span><span class="cf">|</span><span class="vs">Hurts the King</span><span class="cf">|</span><span class="vs">King Dyes</span><span class="cf">|</span><span class="vs">Dyes</span><span class="cf">|</span><span class="vs">"</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Reads the Letter</span><span class="cf">|</span><span class="vs">The Letter</span><span class="cf">|</span><span class="vs">Powres the</span><span class="cf">|</span><span class="vs">Leaps in</span><span class="cf">|</span><span class="vs">In scuffling</span><span class="er">)</span><span class="dv">\b</span><span class="vs">"</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"</span><span class="cf">|</span>(?:<span class="vs">Sleepes</span><span class="cf">|</span><span class="vs">Sings</span><span class="ch">\.</span><span class="cf">|</span><span class="vs">Play</span><span class="ch">\.</span>)<span class="dv">\s</span><span class="op">*</span><span class="dv">$</span><span class="er">)</span><span class="vs">"</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>heading <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="dv">^</span>(?:<span class="vs">Actus</span><span class="cf">|</span><span class="vs">Scena</span><span class="cf">|</span><span class="vs">Scoena</span>)<span class="dv">\b</span><span class="vs">"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clean_speech(text):</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="pp">[</span><span class="ch">\[\]</span><span class="pp">]</span><span class="vs">"</span>, <span class="st">""</span>, text)          <span class="co"># L[ord] -&gt; Lord, fro[m] -&gt; from</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> re.sub(<span class="vs">r"</span><span class="dv">\s</span><span class="op">+</span><span class="vs">"</span>, <span class="st">" "</span>, text).strip()</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>scene, speaker, speech <span class="op">=</span> <span class="dv">1</span>, <span class="va">None</span>, []</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>in_direction <span class="op">=</span> in_play <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_speech():</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    text <span class="op">=</span> clean_speech(<span class="st">" "</span>.join(speech)).lower()</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> speaker <span class="kw">and</span> <span class="bu">len</span>(text) <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>        name <span class="op">=</span> speaker</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> in_play <span class="kw">and</span> name <span class="kw">in</span> (<span class="st">"king"</span>, <span class="st">"queen"</span>):   <span class="co"># the play-within-the-play</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">"player "</span> <span class="op">+</span> name</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"scene"</span>: scene, <span class="st">"speaker"</span>: name, <span class="st">"lines"</span>: text})</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    speech.clear()</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> hamlet_lines:</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> speaker_tag.match(line)</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> m:</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>        save_speech()</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="st">"Madam, how like you this Play"</span> <span class="kw">in</span> line:   <span class="co"># play-within-the-play is over</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>            in_play <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>        speaker <span class="op">=</span> tag_to_name[m.group(<span class="dv">1</span>)]</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>        speech.append(m.group(<span class="dv">2</span>))</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>        in_direction <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> line.strip():</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>        in_direction <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> heading.match(line):</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>        in_direction <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    <span class="co"># new scene?</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> scene <span class="op">&lt;=</span> <span class="bu">len</span>(scene_starts) <span class="kw">and</span> re.fullmatch(scene_starts[scene <span class="op">-</span> <span class="dv">1</span>], line.strip()):</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>        save_speech()</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>        scene <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>        speaker <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> direction.match(line):</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> line.startswith(<span class="st">"Enter King and his Queene"</span>):</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>            save_speech()</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>            in_play <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> line.startswith(<span class="st">"Enter Prologue"</span>):</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>            save_speech()</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>            speaker <span class="op">=</span> <span class="st">"prologue"</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>        in_direction <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> in_direction:</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>        speech.append(line)</span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>save_speech()</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> pd.DataFrame(rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="993ec237" class="cell" data-execution_count="5">
+<div id="4085cece" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>speaker_split <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="fu">(?m)</span><span class="dv">^</span><span class="ex">(</span><span class="fu">?=</span><span class="pp">[ </span><span class="ch">\t</span><span class="pp">]</span><span class="op">*</span><span class="vs">_</span><span class="pp">[A-Z0-9][A-Za-z0-9. ]</span><span class="op">{0,15}</span><span class="ch">\.</span><span class="vs">_</span><span class="ex">)</span><span class="vs">"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>speaker_tag   <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="dv">^\s</span><span class="op">*</span><span class="vs">_</span><span class="kw">(</span><span class="pp">[A-Z0-9][A-Za-z0-9. ]</span><span class="op">{0,15}</span><span class="kw">)</span><span class="ch">\.</span><span class="vs">_</span><span class="dv">\s</span><span class="op">*</span><span class="kw">(</span><span class="dv">.</span><span class="op">*</span><span class="kw">)</span><span class="vs">"</span>, re.S)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> scene_num, scene <span class="kw">in</span> <span class="bu">enumerate</span>(scenes, start<span class="op">=</span><span class="dv">1</span>):</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> chunk <span class="kw">in</span> speaker_split.split(scene):</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> speaker_tag.match(chunk)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> m:</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        speaker, speech <span class="op">=</span> m.groups()</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        speech <span class="op">=</span> clean_speech(speech).lower()</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(speech) <span class="op">&gt;</span> <span class="dv">1</span>:                      <span class="co"># drops empty "}" joint-speech rows</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>            rows.append({<span class="st">"scene"</span>: scene_num,</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"speaker"</span>: speaker.strip().lower(),</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"lines"</span>: speech})</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> pd.DataFrame(rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<div id="1a68e328" class="cell" data-execution_count="6">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Save it for next time</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project2_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<div id="092e6f6c" class="cell" data-execution_count="7">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(hamlet_df))</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df[<span class="st">"scene"</span>].nunique())</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df.head())</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df.tail())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Checks</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"scenes found:"</span>, hamlet_df[<span class="st">"scene"</span>].nunique(), <span class="st">"(expect 20)"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df[<span class="st">"speaker"</span>].value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>849
-14
-   scene speaker                                        lines
-0      1     ber                                 who's there?
-1      1    fran  nay, answer me: stand, and unfold yourself.
-2      1     ber                          long live the king!
-3      1    fran                                    bernardo?
-4      1     ber                                          he.
-     scene speaker                                              lines
-844     14     ham  the point envenom'd too! then, venom, to thy w...
-845     14    laer  he is justly serv'd; exchange forgiveness with...
-846     14     ham  heaven make thee free of it! i follow thee. yo...
-847     14     hor  never believe it: i am more an antique roman t...
-848     14     ham  as thou'rt a man,-- give me the cup: let go; b...</code></pre>
+<pre><code>scenes found: 20 (expect 20)
+speaker
+hamlet                   340
+horatio                  104
+king                     100
+polonius                  86
+queen                     68
+laertes                   60
+ophelia                   58
+rosencrantz               44
+clown                     33
+marcellus                 31
+guildenstern              29
+osric                     19
+barnardo                  18
+ghost                     14
+reynoldo                  13
+other clown               12
+francisco                  8
+both                       8
+first player               7
+all                        6
+fortinbras                 6
+player queen               5
+player king                4
+messenger                  3
+voltemand                  2
+sailor                     2
+priest                     2
+horatio and marcellus      1
+prologue                   1
+lucianus                   1
+gentlemen                  1
+captain                    1
+servant                    1
+gentleman                  1
+ambassador                 1
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<div id="34bc3318" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save it for next time</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project2_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="a97e1764" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Save it for next time</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project2_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="3abb7546" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(hamlet_df))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df[<span class="st">"scene"</span>].nunique())</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df.head())</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(hamlet_df.tail())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>1090
+20
+   scene    speaker                                     lines
+0      1   barnardo                              who's there?
+1      1  francisco  nay answer me: stand &amp; vnfold your selfe
+2      1   barnardo                        long liue the king
+3      1  francisco                                 barnardo?
+4      1   barnardo                                        he
+      scene     speaker                                              lines
+1085     20  ambassador  the sight is dismall, and our affaires from en...
+1086     20     horatio  not from his mouth, had it th' abilitie of lif...
+1087     20  fortinbras  let vs hast to heare it, and call the noblest ...
+1088     20     horatio  of that i shall haue alwayes cause to speake, ...
+1089     20  fortinbras  let foure captaines beare hamlet like a soldie...</code></pre>
 </div>
 </div>
 <p>Write-Up Charles Kean in 1854 taken from Project Gutenberg. Link: https://www.gutenberg.org/cache/epub/27761/pg27761.txt. I did not edit any of the data I am using from part one to part two but during the next step there is a chance I narrow down my focus on certain acts and scenes in the play that highlight the character Ophelia because spoiler alert she dies before act 5. and there are many scenes that she is not in. What I did to clean the document is I cut off the header and footer, I split the document into scenes from the play, I did this instead of acts because I thought it would add more specificity when analyzing the text. Then I created my data frame where I split the document into rows which represents two columns so far. One is the line of dialogue that is spoken including who is saying and or a stage direction. The second column is the scene number the line resides in. I will most likely add more columns later but for now it’s helpful. Under this framework there are 4288 rows within hamlet_df. Then I turned it all lower case and removed empty strings. The way I split the rows will be very helpful for searching for full sections of passive versus active dialogue and assigning it to specific characters but there are a few instances throughout the play where _ which is how I more specifically split the lines is used within a line which means it splits one line of dialogue into two but I still think the good outweighs the bad. The problem left in my data is the decision of whether to keep the stage direction or not because at the moment I don’t know if later in my data collection I will need more context two lines of dialogue and whether the stage direction will be helpful. I think most likely what I’ll do is either cut it or at least add a column that designates who is saying each line and for the stage direction I will label it as such. There is nothing I regret cutting at the moment and I am more concerned about how much I kept but also I’m a hoarder by nature so this should be expected I guess.</p>

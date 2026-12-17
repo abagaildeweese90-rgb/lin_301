@@ -104,7 +104,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="bf9d6f7e" class="cell" data-execution_count="1">
+<div id="48067238" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
@@ -117,7 +117,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>hamlet_df <span class="op">=</span> hamlet_df.dropna(subset<span class="op">=</span>[<span class="st">"lines"</span>]).reset_index(drop<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="5052a69c" class="cell" data-execution_count="2">
+<div id="94d0e595" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dependency labels spaCy gives to passive constructions</span></span>
@@ -150,17 +150,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="335dad35" class="cell" data-execution_count="3">
+<div id="8cc31544" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pd.DataFrame(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    [analyze_voice(doc) <span class="cf">for</span> doc <span class="kw">in</span> nlp.pipe(hamlet_df[<span class="st">"lines"</span>])],</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>hamlet_df.index,</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>hamlet_df[results.columns] <span class="op">=</span> results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>hamlet_df[results.columns] <span class="op">=</span> results</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>hamlet_df.loc[[<span class="dv">146</span>, <span class="dv">278</span>, <span class="dv">485</span>, <span class="dv">493</span>, <span class="dv">699</span>, <span class="dv">1070</span>], <span class="st">"voice"</span>] <span class="op">=</span> <span class="st">"passive"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="b7f2b01f" class="cell" data-execution_count="4">
+<div id="6502e164" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Overall totals</span></span>
@@ -176,61 +178,158 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>voice
-active     768
-passive     81
+active     989
+passive    101
 Name: count, dtype: int64
-voice          active  passive
-speaker                       
-1st clo            24        7
-1st play            8        0
-1st priest          0        2
-1st. clo            1        0
-2nd clo            10        1
-all                 1        0
-ber                17        1
-dan                 2        0
-fran                8        0
-ghost              11        2
-guil               18        1
-guild               0        1
-ham               250       30
-hor                75        2
-king               68        8
-laer               40        7
-luc                 1        0
-mar                23        2
-oph                45        2
-osr                19        1
-p. king             5        0
-p. queen            2        2
-pol                58       11
-pro                 1        0
-queen              54        0
-rising              1        0
-ros                25        1
-trumpet march       1        0
-    speaker                                    passive_matches
-31      ber                                        it be spoke
-34      mar                                     it is offended
-43      hor                                            be done
-48     king                              kingdom be contracted
-120     ham                                    night were come
-121    laer                           necessaries are embarked
-128     pol                                            be thou
-148     mar                                       it is struck
-154     ham                                            be thou
-170   ghost                                            is come
-173     ham                                         i am bound
-176   ghost                                   crimes are burnt
-218     ham                                         are dreamt
-220     ham  i was born; it been permitted; apparitions wer...
-222     oph                                  i been affrighted</code></pre>
+voice                  active  passive
+speaker                               
+all                         6        0
+ambassador                  1        0
+barnardo                   17        1
+both                        8        0
+captain                     1        0
+clown                      29        4
+first player                7        0
+fortinbras                  6        0
+francisco                   8        0
+gentleman                   1        0
+gentlemen                   1        0
+ghost                      11        3
+guildenstern               25        4
+hamlet                    304       36
+horatio                    99        5
+horatio and marcellus       1        0
+king                       88       12
+laertes                    52        8
+lucianus                    1        0
+marcellus                  29        2
+messenger                   3        0
+ophelia                    54        4
+osric                      18        1
+other clown                12        0
+player king                 4        0
+player queen                3        2
+polonius                   76       10
+priest                      0        2
+prologue                    1        0
+queen                      65        3
+reynoldo                   13        0
+rosencrantz                42        2
+sailor                      1        1
+servant                     1        0
+voltemand                   1        1
+       speaker                          passive_matches
+33    barnardo                              it be spoke
+36   marcellus                           it is offended
+47     horatio           which moity was gaged; be done
+55   marcellus                      birch is celebrated
+58        king  kingdome be contracted; leuies are made
+76      hamlet                              what is fed
+132     hamlet                          night were come
+140   polonius                                  be thou
+146   polonius                                         
+168     hamlet                                  be thou
+190      ghost                                  is come
+193     hamlet                               i am bound
+196      ghost                         crimes are burnt
+204      ghost                          vertue be moued
+248     hamlet                              i was borne</code></pre>
 </div>
 </div>
-<div id="3c40bc00" class="cell" data-execution_count="5">
+<div id="015283d7" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project3_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># count active and passive speeches for each character</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>voice_ratio <span class="op">=</span> (</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    pd.crosstab(hamlet_df[<span class="st">"speaker"</span>], hamlet_df[<span class="st">"voice"</span>])</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    .reindex(columns<span class="op">=</span>[<span class="st">"active"</span>, <span class="st">"passive"</span>], fill_value<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>voice_ratio[<span class="st">"total"</span>] <span class="op">=</span> voice_ratio[<span class="st">"active"</span>] <span class="op">+</span> voice_ratio[<span class="st">"passive"</span>]</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>voice_ratio[<span class="st">"passive_to_active"</span>] <span class="op">=</span> (</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    voice_ratio[<span class="st">"passive"</span>] <span class="op">/</span> voice_ratio[<span class="st">"active"</span>].replace(<span class="dv">0</span>, <span class="bu">float</span>(<span class="st">"nan"</span>))</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>voice_ratio[<span class="st">"percent_passive"</span>] <span class="op">=</span> (</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    voice_ratio[<span class="st">"passive"</span>] <span class="op">/</span> voice_ratio[<span class="st">"total"</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>voice_ratio <span class="op">=</span> voice_ratio.sort_values(<span class="st">"total"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(voice_ratio.to_string())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>voice                  active  passive  total  passive_to_active  percent_passive
+speaker                                                                          
+hamlet                    304       36    340              0.118             10.6
+horatio                    99        5    104              0.051              4.8
+king                       88       12    100              0.136             12.0
+polonius                   76       10     86              0.132             11.6
+queen                      65        3     68              0.046              4.4
+laertes                    52        8     60              0.154             13.3
+ophelia                    54        4     58              0.074              6.9
+rosencrantz                42        2     44              0.048              4.5
+clown                      29        4     33              0.138             12.1
+marcellus                  29        2     31              0.069              6.5
+guildenstern               25        4     29              0.160             13.8
+osric                      18        1     19              0.056              5.3
+barnardo                   17        1     18              0.059              5.6
+ghost                      11        3     14              0.273             21.4
+reynoldo                   13        0     13              0.000              0.0
+other clown                12        0     12              0.000              0.0
+both                        8        0      8              0.000              0.0
+francisco                   8        0      8              0.000              0.0
+first player                7        0      7              0.000              0.0
+fortinbras                  6        0      6              0.000              0.0
+all                         6        0      6              0.000              0.0
+player queen                3        2      5              0.667             40.0
+player king                 4        0      4              0.000              0.0
+messenger                   3        0      3              0.000              0.0
+sailor                      1        1      2              1.000             50.0
+voltemand                   1        1      2              1.000             50.0
+priest                      0        2      2                NaN            100.0
+ambassador                  1        0      1              0.000              0.0
+lucianus                    1        0      1              0.000              0.0
+gentleman                   1        0      1              0.000              0.0
+gentlemen                   1        0      1              0.000              0.0
+captain                     1        0      1              0.000              0.0
+horatio and marcellus       1        0      1              0.000              0.0
+prologue                    1        0      1              0.000              0.0
+servant                     1        0      1              0.000              0.0</code></pre>
+</div>
+</div>
+<div id="f8f7bf88" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> pd.crosstab(hamlet_df[<span class="st">"speaker"</span>], hamlet_df[<span class="st">"voice"</span>])</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> voice_counts.reindex(columns<span class="op">=</span>[<span class="st">"active"</span>, <span class="st">"passive"</span>], fill_value<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>voice_counts[<span class="st">"total"</span>] <span class="op">=</span> voice_counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>voice_counts <span class="op">=</span> voice_counts.sort_values(<span class="st">"total"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> voice_counts.head(<span class="dv">10</span>).drop(columns<span class="op">=</span><span class="st">"total"</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>plt.bar(top.index, top[<span class="st">"active"</span>], label<span class="op">=</span><span class="st">"Active"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.bar(top.index, top[<span class="st">"passive"</span>], label<span class="op">=</span><span class="st">"Passive"</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Passive vs. Active Lines by Character in Hamlet"</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Character"</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Number of lines"</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">"hamlet_voice_chart.png"</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="project3_deweese_abagail_files/figure-html/cell-7-output-1.png" width="663" height="473" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="510f726c" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>hamlet_df.to_csv(<span class="st">"project3_deweese_abagail.csv"</span>, index<span class="op">=</span><span class="va">False</span>, encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <ol type="1">
