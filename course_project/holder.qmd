@@ -1,0 +1,95 @@
+```{python}
+hamlet_df = pd.read_csv("project2_deweese_abagail.csv", encoding="utf-8-sig")
+print(len(hamlet_df))
+print(hamlet_df.head())
+print(hamlet_df.tail())
+```
+```{python}
+ophelia_df = hamlet_df[hamlet_df["speaker"].str.strip(".") == "oph"].copy()
+ophelia_df["line_number"] = ophelia_df.index
+word_pattern = re.compile(r"[a-z]+(?:['\-][a-z]+)*")
+ophelia_df["word"] = ophelia_df["lines"].apply(word_pattern.findall)
+ophelia_words = (
+    ophelia_df[["line_number", "scene", "word"]].explode("word").dropna(subset=["word"]).reset_index(drop=True))
+
+print(len(ophelia_words))
+print(ophelia_words.head())
+print(ophelia_words.tail())
+print(ophelia_words["scene"].unique())   
+```
+```{python}
+def analyze_line(line, nlp):
+    doc = nlp(line)
+    results = []
+    for token in doc:
+        results.append({
+            "text": token.text,
+            "lemma": token.lemma_,
+            "POS": token.pos_,
+            "morphology": str(token.morph)
+        })
+    return pd.DataFrame(results)
+```
+```{python}
+frames = []
+for idx, row in ophelia_df.iterrows():
+    df = analyze_line(row["lines"], nlp)
+    df["line_number"] = row["line_number"]
+    df["scene"] = row["scene"]
+    frames.append(df)
+
+ophelia_words = pd.concat(frames, ignore_index=True)
+
+ophelia_words = ophelia_words[~ophelia_words["POS"].isin(["PUNCT", "SPACE"])].reset_index(drop=True)
+ophelia_words = ophelia_words[["line_number", "scene", "text", "lemma", "POS", "morphology"]]
+```
+```{python}
+stop_words = nlp.Defaults.stop_words | {"thou", "thee", "thy", "doth", "hath", "'tis"}
+ophelia_words["is_stop"] = ophelia_words["text"].str.lower().isin(stop_words)
+```
+```{python}
+print(len(ophelia_words))
+print(ophelia_words.head())
+print(ophelia_words.tail())
+```
+```{python}
+hamlet_df = hamlet_df.reset_index(drop=True)
+passive_results = passivepy.match_corpus_level(
+    hamlet_df,
+    column_name="lines",
+    n_process=1,
+    batch_size=1000,)
+hamlet_df["is_passive"] = passive_results["binary"].values.astype(bool)
+hamlet_df["voice"] = hamlet_df["is_passive"].map({True: "passive", False: "active"})
+print(hamlet_df["voice"].value_counts())
+print(hamlet_df[["speaker", "lines", "voice"]].head(10))
+print(hamlet_df[hamlet_df["is_passive"]]["lines"].head(5).tolist())
+```
+```{python}
+voice_counts = pd.crosstab(hamlet_df["speaker"], hamlet_df["voice"])
+voice_counts = voice_counts.reindex(columns=["active", "passive"], fill_value=0)
+voice_counts["total"] = voice_counts.sum(axis=1)
+voice_counts = voice_counts.sort_values("total", ascending=False)
+top = voice_counts.head(10).drop(columns="total")
+
+plt.bar(top.index, top["active"], label="Active")
+plt.bar(top.index, top["passive"], label="Passive")
+plt.title("Passive vs. Active Lines by Character in Hamlet")
+plt.xlabel("Character")
+plt.ylabel("Number of lines")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig("hamlet_voice_chart.png")
+plt.legend()
+plt.show()
+```
+
+
+
+
+```
+hamlet_df.loc[[132, 386, 394], "voice"] = "passive"
+hamlet_df.loc[[637], "voice"] = "active"
+hamlet_df.loc[[132, 386, 394], "voice"] = "passive"
+```
+
